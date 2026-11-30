@@ -1,16 +1,27 @@
-# converter
+# Currency Converter
 
-A new Flutter project.
+Converts between the Uzbek som and other currencies using the official rates of the Central Bank of Uzbekistan (cbu.uz).
 
-## Getting Started
+- Today's rates for every currency the Central Bank publishes, with country flags
+- Convert in both directions, numbers formatted with thousands separators as you type
+- Shows a notice when you're offline instead of failing quietly
+- Uzbek, Russian and English
+- Portrait and landscape layouts
 
-This project is a starting point for a Flutter application.
+## Stack
 
-A few resources to get you started if this is your first Flutter project:
+Flutter, flutter_bloc (one cubit for conversion, one for connection state), dio, connectivity_plus, country_flags, intl.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```
+lib/
+  bloc/        converter and connection cubits
+  data/        Central Bank API client
+  model/       currency model
+  ui/          screens
+  localization/
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```
